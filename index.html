@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earn Safe — Check First, Earn Safely</title>
+<meta name="description" content="A free tool for students: check if any job or earning offer is a scam in 10 seconds, plus safe and genuine ways to earn online.">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:title" content="Earn Safe — Check First, Earn Safely">
+<meta property="og:description" content="Free scam check for students. Paste any job or earning offer and know in 10 seconds if it is a scam.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earn-safe.embarko.app">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 14v16c0 15-10.6 26-24 30C18.6 56 8 45 8 30V14z' fill='%2322c55e'/%3E%3Cpath d='M22 32l7 7 14-14' stroke='%23061711' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <svg class="intro-shield" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+      <path class="shield-path" d="M36 7 L57 14.5 V33 C57 47.5 48 58 36 63.5 C24 58 15 47.5 15 33 V14.5 Z"/>
+      <path class="check-path" d="M26 36.5 L33.5 44 L47 29"/>
+    </svg>
+    <div class="intro-brand">Earn<span>Safe</span></div>
+    <div class="intro-tag" data-i18n="intro.tag">Scam check for students</div>
+  </div>
+</div>
+<div id="progress-bar" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <a class="brand" href="#top" aria-label="Earn Safe home">
+    <svg class="brand-shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 14v16c0 15-10.6 26-24 30C18.6 56 8 45 8 30V14z" fill="#22c55e"/><path d="M22 32l7 7 14-14" stroke="#061711" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Earn<em>Safe</em></span>
+  </a>
+  <div class="navlinks">
+    <a href="#check" data-i18n="nav.check">Scam Check</a>
+    <a href="#earn" data-i18n="nav.earn">Safe Earning</a>
+    <a href="#rules" data-i18n="nav.rules">Rules</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="active">EN</button>
+    <button type="button" data-lang="hi">हिं</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <p class="kicker" data-i18n="hero.kicker">For students · 100% free · no signup</p>
+  <h1 data-i18n="hero.h1">Money on your mind?<br><span class="grad">Check it first.</span></h1>
+  <p class="sub" data-i18n="hero.sub"></p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#check" data-i18n="cta.check">🛡️ Run Scam Check</a>
+    <a class="btn btn-ghost" href="#earn" data-i18n="cta.earn">💼 See safe ways to earn</a>
+    <button class="btn btn-ghost" id="share-btn" type="button" data-i18n="cta.share">📤 Share</button>
+  </div>
+  <p class="privacy-note" data-i18n="hero.privacy">🔒 Everything runs on your device. Your message is never sent anywhere.</p>
+  <div class="stats-row" id="stats-row"></div>
+</header>
+
+<main>
+
+<!-- ============ SCAM CHECK ============ -->
+<section id="check" class="section reveal">
+  <div class="section-head">
+    <span class="step-tag">STEP 1</span>
+    <h2 data-i18n="sec1.h2">Scam Check 🕵️</h2>
+    <p data-i18n="sec1.p">Paste the full offer here — WhatsApp message, Telegram post, Instagram ad or email.</p>
+  </div>
+
+  <div class="card checker">
+    <label class="input-label" for="offer-input" data-i18n="check.label">Paste the offer / message here</label>
+    <textarea id="offer-input" rows="7" data-i18n-ph="check.placeholder" placeholder=""></textarea>
+    <div class="checker-meta">
+      <span class="kbd-hint" data-i18n="input.hint">Ctrl+Enter = quick check</span>
+      <span id="char-count">0</span>
+      <button id="clear-btn" class="link-btn" type="button" data-i18n="check.clear">Clear</button>
+    </div>
+
+    <p class="try-label" data-i18n="check.try">Or try an example:</p>
+    <div class="chips" id="example-chips"></div>
+
+    <button id="check-btn" class="btn btn-primary btn-big" type="button" disabled data-i18n="check.button">Check Risk →</button>
+
+    <!-- Result -->
+    <div id="result" class="result hidden" aria-live="polite">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 200 112" aria-hidden="true">
+          <path class="gauge-track" d="M16 100 A84 84 0 0 1 184 100" fill="none"/>
+          <path class="gauge-fill" id="gauge-fill" d="M16 100 A84 84 0 0 1 184 100" fill="none"/>
+          <line id="gauge-needle" class="gauge-needle" x1="100" y1="100" x2="100" y2="42"/>
+          <circle cx="100" cy="100" r="7" class="gauge-hub"/>
+        </svg>
+        <div class="score-box">
+          <span id="score-num">0</span>
+          <span class="score-max" data-i18n="result.riskmax">/100 risk</span>
+        </div>
+      </div>
+      <div id="level-pill" class="level-pill"></div>
+      <p id="verdict" class="verdict"></p>
+
+      <div id="flags-block" class="flags-block hidden">
+        <h3 data-i18n="result.flags_h">🚩 Red flags found</h3>
+        <ul id="flags-list" class="flags-list"></ul>
+      </div>
+
+      <div id="greens-block" class="flags-block hidden">
+        <h3 data-i18n="result.greens_h">✅ Good signs</h3>
+        <ul id="greens-list" class="greens-list"></ul>
+      </div>
+
+      <div class="actions-block">
+        <h3 data-i18n="result.actions_h">👉 What to do now</h3>
+        <ol id="actions-list" class="actions-list"></ol>
+      </div>
+
+      <p class="fine-print" data-i18n="result.fine">This tool looks for warning signs; it can't guarantee 100%. Always make the final call yourself.</p>
+      <details class="how-score"><summary data-i18n="how.sum">How is this score calculated?</summary><p data-i18n="how.body"></p></details>
+      <div class="result-btns">
+        <button id="again-btn" class="btn btn-ghost" type="button" data-i18n="result.again">↺ New check</button>
+        <button id="copy-report-btn" class="btn btn-ghost" type="button" data-i18n="result.copy">📋 Copy report</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFE EARNING ============ -->
+<section id="earn" class="section reveal">
+  <div class="section-head">
+    <span class="step-tag">STEP 2</span>
+    <h2 data-i18n="sec2.h2">Safe ways to earn 💼</h2>
+    <p data-i18n="sec2.p">Realistic options students can actually do. Each with an honest reality check — no fake promises.</p>
+  </div>
+  <div id="earn-grid" class="earn-grid"></div>
+  <p class="fine-print center" data-i18n="sec2.fine"></p>
+</section>
+
+<!-- ============ GOLDEN RULES ============ -->
+<section id="rules" class="section reveal">
+  <div class="section-head">
+    <h2 data-i18n="sec3.h2">7 Golden Rules 📏</h2>
+    <p data-i18n="sec3.p">Remember these 7 rules and 95% of scams can't even touch you.</p>
+  </div>
+  <ol id="rules-list" class="rules-list"></ol>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section reveal">
+  <div class="section-head">
+    <h2 data-i18n="sec4.h2">Common questions ❓</h2>
+    <p data-i18n="sec4.p">Straight answers, no jargon.</p>
+  </div>
+  <div id="faq-list" class="faq-list"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p data-i18n="footer.l1"></p>
+  <p class="fine-print" data-i18n="footer.l2"></p>
+  <p class="fine-print">Built with AI · #DeployWithEmbarko</p>
+</footer>
+
+<div id="toast" role="status"></div>
+<button id="to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script src="app.js"></script>
+
+</body>
+</html>
